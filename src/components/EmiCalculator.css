@@ -1,0 +1,259 @@
+.emi {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #14171f;
+  --muted: #5b6270;
+  --border: #d6dae1;
+  --accent: #1f5eff;
+  --accent-soft: #dbe5ff;
+  --interest: #f59e0b;
+  --error: #c62828;
+
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.06);
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  .emi {
+    --bg: #171a21;
+    --surface: #1f232c;
+    --text: #eef0f4;
+    --muted: #9aa1ad;
+    --border: #333946;
+    --accent: #6b93ff;
+    --accent-soft: #263255;
+    --error: #ff7b7b;
+  }
+}
+
+.emi *,
+.emi *::before,
+.emi *::after {
+  box-sizing: border-box;
+}
+
+.emi__header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.emi__subtitle {
+  margin: 4px 0 20px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.emi__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.emi__field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.emi__control {
+  display: flex;
+  gap: 8px;
+}
+
+.emi__input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 48px; /* comfortable touch target */
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.emi__input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.has-error .emi__input {
+  border-color: var(--error);
+}
+
+.emi__input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px; 
+  outline: none;
+  padding: 0 4px;
+}
+
+.emi__affix {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.emi__hint,
+.emi__error {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+}
+
+.emi__hint {
+  color: var(--muted);
+}
+
+.emi__error {
+  color: var(--error);
+}
+
+.emi__unit {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.emi__unit button {
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.emi__unit button.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.emi__unit button:focus-visible,
+.emi__reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.emi__reset {
+  align-self: flex-end;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.emi__results {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.emi__primary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.emi__label,
+.emi__meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.emi__emi {
+  font-size: 2rem;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.emi__breakdown {
+  margin: 0;
+}
+
+.emi__breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.emi__breakdown dt {
+  color: var(--muted);
+}
+
+.emi__breakdown dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.emi__total dd {
+  color: var(--accent);
+}
+
+.emi__bar {
+  display: flex;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--interest);
+}
+
+.emi__bar-principal {
+  background: var(--accent);
+}
+
+.emi__legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot--principal {
+  background: var(--accent);
+}
+
+.dot--interest {
+  background: var(--interest);
+}
+
+.emi__empty {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
