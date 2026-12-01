@@ -2,6 +2,12 @@
 
 A small, mobile-first React + TypeScript component that calculates the monthly EMI and total interest for a loan.
 
+## Screenshots
+
+| Empty state | EMI in years | Same loan in months |
+| :---: | :---: | :---: |
+| <img src="screenshots/1.png" alt="Empty calculator form" width="260"> | <img src="screenshots/2.png" alt="₹50,000 at 7.5% for 5 years gives an EMI of ₹1,001.90" width="260"> | <img src="screenshots/3.png" alt="Tenure switched to 60 months, EMI unchanged at ₹1,001.90" width="260"> |
+
 ## Run it
 
 ```bash
